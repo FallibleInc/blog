@@ -3,36 +3,31 @@ layout: default
 title: Home
 ---
 
-<div class="posts">
+<div class="intro archive-heading">
+  <h1>Blog archive</h1>
+  <a class="arrowlink" href="{{ site.baseurl }}/atom.xml" type="application/atom+xml">Atom feed <i class="x" aria-hidden="true"></i></a>
+</div>
+
+<ul class="posts">
   {% for post in paginator.posts %}
-  <div class="post">
-    <h1 class="post-title">
-      <a href="{{ site.baseurl }}{{ post.url }}">
-        {{ post.title }}
-      </a>
-    </h1>
-
-    <span class="post-date">{{ post.date | date_to_string }}</span>
-
-    {{ post.content }}
-  </div>
+  <li>
+    <a class="entry" href="{{ site.baseurl }}{{ post.url }}">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date_to_string }}</time>
+      <h2 class="post-title">{{ post.title }}</h2>
+      <i class="go" aria-hidden="true"></i>
+    </a>
+  </li>
   {% endfor %}
-</div>
+</ul>
 
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ site.baseurl }}/page{{paginator.next_page}}/">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Archive pages">
   {% if paginator.previous_page %}
-    {% if paginator.page == 2 %}
-      <a class="pagination-item newer" href="{{ site.baseurl }}/">Newer</a>
-    {% else %}
-      <a class="pagination-item newer" href="{{ site.baseurl }}/page{{paginator.previous_page}}/">Newer</a>
-    {% endif %}
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
+  <a class="arrowlink newer" href="{{ site.baseurl }}/{% if paginator.previous_page > 1 %}page{{ paginator.previous_page }}/{% endif %}"><i class="go back" aria-hidden="true"></i> Newer posts</a>
   {% endif %}
-</div>
-
+  <span class="muted">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {% if paginator.next_page %}
+  <a class="arrowlink older" href="{{ site.baseurl }}/page{{ paginator.next_page }}/">Older posts <i class="go" aria-hidden="true"></i></a>
+  {% endif %}
+</nav>
+{% endif %}

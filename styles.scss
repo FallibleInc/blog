@@ -1,28 +1,186 @@
 ---
-# Use a comment to ensure Jekyll reads the file to be transformed into CSS later
-# only main files contain this front matter, not partials.
 ---
 
-//
-//                        ___
-//                       /\_ \
-//  _____     ___     ___\//\ \      __
-// /\ '__`\  / __`\  / __`\\ \ \   /'__`\
-// \ \ \_\ \/\ \_\ \/\ \_\ \\_\ \_/\  __/
-//  \ \ ,__/\ \____/\ \____//\____\ \____\
-//   \ \ \/  \/___/  \/___/ \/____/\/____/
-//    \ \_\
-//     \/_/
-//
-// Designed, built, and released under MIT license by @mdo. Learn more at
-// https://github.com/poole/poole.
+.archive-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
 
-@import "base";
-@import "type";
-@import "syntax";
-@import "code";
-@import "layout";
-@import "masthead";
-@import "posts";
-@import "pagination";
-@import "message";
+.posts {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.posts li { border-bottom: 1px solid var(--rule); }
+
+.posts .entry {
+  grid-template-columns: 20% minmax(0, 1fr) 24px;
+  align-items: center;
+  padding: 28px 0;
+  border: 0;
+}
+
+.posts .post-title {
+  margin: 0;
+  padding: 0;
+  font: 450 clamp(26px, 2.35vw, 35px)/1.16 var(--serif);
+  letter-spacing: -.032em;
+  text-wrap: pretty;
+}
+
+.posts .entry:hover .post-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.entry time, .post-date {
+  font: 400 15px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 24px 0 64px;
+  font-size: 15px;
+}
+
+.pagination .older, .related .publisher { padding-right: 4px; }
+
+.post { max-width: none; }
+
+.post-title {
+  font-size: clamp(40px, 5.15vw, 78px);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.post-layout {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  border-top: 1px solid var(--ink);
+  padding: 36px 0 72px;
+}
+
+.post-meta {
+  align-self: start;
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-right: 16px;
+}
+
+.prose {
+  max-width: 36em;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.62;
+  letter-spacing: -.017em;
+  overflow-wrap: anywhere;
+}
+
+.prose p { font: inherit; margin: 1em 0; }
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+}
+.prose a:hover { color: var(--soft); }
+
+.prose h2, .prose h3, .prose h4, .prose h5 {
+  text-wrap: pretty;
+  margin: 40px 0 16px;
+  padding: 0;
+}
+.prose h2 { font: 450 2em/1.12 var(--serif); }
+.prose h3 { font-size: 1.7em; }
+.prose h4 { font-size: 1.4em; }
+.prose h5 { font: 600 .87em/1.45 var(--sans); letter-spacing: .01em; }
+
+.prose ul, .prose ol { margin: 1em 0; padding-left: 1.3em; }
+.prose li + li { margin-top: .45em; }
+.prose .task-list { padding-left: 0; }
+.prose .task-list-item, .prose .checklist {
+  list-style: none;
+  position: relative;
+  padding-left: 1.55em;
+}
+.prose input[type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: .42em;
+  margin: 0;
+  width: .82em;
+  height: .82em;
+  font: inherit;
+  accent-color: var(--ink);
+}
+
+.prose blockquote {
+  border-left: 1px solid var(--ink);
+  margin: 1.5em 0;
+  padding-left: 1.25em;
+}
+
+.prose img, .prose iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+}
+.prose iframe { aspect-ratio: 16 / 9; }
+.prose .github-mark {
+  display: inline;
+  width: 1em;
+  margin: 0 .18em;
+  vertical-align: -.15em;
+}
+
+.prose code, .prose pre {
+  font: .85em/1.55 var(--mono);
+  background: #f5f5f3;
+  letter-spacing: normal;
+}
+.prose code { padding: .1em .25em; }
+.prose pre { padding: 1.2em; overflow-x: auto; margin: 1.5em 0; }
+.prose pre code { padding: 0; font: inherit; }
+.highlight .k, .highlight .kn, .highlight .nb { font-weight: bold; }
+.highlight .c, .highlight .c1, .highlight .s { color: var(--soft); }
+
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.related li:first-child > a { padding-top: 0; }
+.related li:last-child { border-bottom: 0; }
+.related li:last-child > a { padding-bottom: 0; }
+
+@media (max-width: 760px) {
+  .archive-heading h1 { font-size: clamp(36px, 11vw, 56px); }
+  .archive-heading .arrowlink, .pagination .arrowlink, .post-meta .arrowlink { font-size: 15px; }
+  .posts .entry {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 6px 14px;
+    padding: 22px 0;
+  }
+  .entry time, .post-date, .pagination { font-size: 14px; }
+  .pagination { padding: 14px 0 40px; }
+  .post-layout { display: block; padding: 0 0 44px; }
+  .post-meta {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 22px;
+  }
+}

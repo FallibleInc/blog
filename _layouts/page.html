@@ -2,7 +2,10 @@
 layout: default
 ---
 
-<div class="page">
-  <h1 class="page-title">{{ page.title }}</h1>
-    {{ content | replace: '<li>[ ]', '<li class="checklist"><input type="checkbox">' | replace: '<li>[x]', '<li class = "checklist"><input type="checkbox" checked>'  }}
+<div class="intro"><h1 class="page-title">{{ page.title }}</h1></div>
+<div class="post-layout">
+  <div class="post-meta">
+    <a class="arrowlink" href="{{ site.baseurl }}/"><i class="go back" aria-hidden="true"></i> Blog archive</a>
+  </div>
+  <div class="prose">{{ content }}</div>
 </div>
